@@ -10,6 +10,42 @@
 
 ---
 
+## Login
+
+- `회원 인증이 필요하지 않은 API`
+- 회원가입을 한 사용자는 로그인을 할 수 있다.
+
+### URL
+
+- `POST /api/auth/login`
+
+### Request
+
+| param        | type | required | description                    |
+|--------------|------|----------|--------------------------------|
+| access_token | body | true     | 카카오 로그인 API access_token |
+
+
+#### Request 예시
+
+```json
+{
+    "access_token": "yz6123kepyF2qasdfkar1234dGvQ321HrSasdfx0I2341PDZYigqe_04E40w"
+}
+```
+
+### Response
+
+- 성공(200)
+
+```json
+{
+    "api_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJvYXV0aElkIjoyMTcyNjMxOTY1LCJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaXNzIjoiZGFhbmduLXNlcnZlciIsImlkIjo2LCJtYW5uZXIiOjM2LjUsImV4cCI6MTY1NTQ2MjM1MCwiaWF0IjoxNjU1NDU1MTUwfQ.1Vo1JK6vCVvxQDHGtVq7_pRK69MrsiKIF4wUrpK5wiYRE95kPu9zGbzxkr1utNR_-hSER-AV8bJ7v37RIPt2xw"
+}
+```
+
+---
+
 ## User
 
 ### 회원가입
