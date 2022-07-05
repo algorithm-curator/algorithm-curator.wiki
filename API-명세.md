@@ -44,6 +44,50 @@
 }
 ```
 
+- 실패(XXX)
+  - 유효하지 않은 토큰으로 로그인 시도 시
+
+```json
+{
+    "message": "401 Unauthorized: \"{\"msg\":\"this access token does not exist\",\"code\":-401}\"",
+    "status": 500,
+    "invalid_fields": null
+}
+```
+
+## Logout
+ 
+- 로그인한 사용자는 로그아웃을 할 수 있다.
+
+### URL
+
+- `POST /api/auth/logout`
+
+### Request
+
+| param        | type | required | description                    |
+|--------------|------|----------|--------------------------------|
+| access_token | body | true     | 카카오 로그인 API access_token |
+
+
+#### Request 예시
+
+```json
+{
+    "access_token": "yz6123kepyF2qasdfkar1234dGvQ321HrSasdfx0I2341PDZYigqe_04E40w"
+}
+```
+
+### Response
+
+- 성공(200)
+
+```json
+{
+}
+```
+
+
 ---
 
 ## User
@@ -82,13 +126,13 @@
 }
 ```
 
-- 실패(401)
+- 실패(XXX)
   - 유효하지 않은 토큰으로 요청 시
 
 ```json
 {
     "message": "401 Unauthorized: \"{\"msg\":\"this access token does not exist\",\"code\":-401}\"",
-    "status": 401,
+    "status": 500,
     "invalid_fields": null
 }
 ```
