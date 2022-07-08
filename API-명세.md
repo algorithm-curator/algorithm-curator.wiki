@@ -147,10 +147,10 @@
 
 ### Request
 
-| param       | type | required | description   |
-|-------------|------|----------|---------------|
-| nickname    | body | true     | 닉네임        |
-| profile_image | body | false     | 프로필 이미지 |
+| param        | body/param | Type | Description                    | Required                    |
+|--------------|------|----------|--------------------------------|--------------------------------|
+| nickname | body | String     | 닉네임 | true |
+| profile_image | body | String     | 프로필 이미지 | false |
 
 #### Request 예시
 
