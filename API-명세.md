@@ -7,7 +7,7 @@
 |                | [로그아웃](#logout)         | POST   | /api/auth/logout                          |
 | 유저 관련      | [회원가입](#회원가입)         | POST   | /api/users/join                           |
 |              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
-|              | [닉네임 중복 체크](#회원정보-수정)         | PUT   | /api/users                           |
+|              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
 
 ---
 
@@ -189,11 +189,6 @@
 | param| body/param | Type | Description             | Required |
 |------|------------|------|-------------------------|----------|
 | name | query string | String | 중복 여부를 확인할 닉네임 | true     |
-
-
-| param    | type         | required | description                                         |
-|----------|--------------|----------|-----------------------------------------------------|
-| name    | query string | true    | 중복 여부를 확인할 닉네임                                   |
 
 ### Request 예시
 
