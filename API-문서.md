@@ -45,13 +45,13 @@
 }
 ```
 
-- 실패(XXX)
+- 실패(401)
   - 유효하지 않은 토큰으로 로그인 시도 시
 
 ```json
 {
     "message": "401 Unauthorized: \"{\"msg\":\"this access token does not exist\",\"code\":-401}\"",
-    "status": 500,
+    "status": 401,
     "invalid_fields": null
 }
 ```
@@ -127,13 +127,13 @@
 }
 ```
 
-- 실패(XXX)
+- 실패(401)
   - 유효하지 않은 토큰으로 요청 시
 
 ```json
 {
     "message": "401 Unauthorized: \"{\"msg\":\"this access token does not exist\",\"code\":-401}\"",
-    "status": 500,
+    "status": 401,
     "invalid_fields": null
 }
 ```
