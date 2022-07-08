@@ -103,9 +103,9 @@
 
 ### Request
 
-| param        | type | required | description                    |
-|--------------|------|----------|--------------------------------|
-| access_token | body | true     | 카카오 로그인 API access_token |
+| param        | body/param | Type | Description                    | Required                    |
+|--------------|------|----------|--------------------------------|--------------------------------|
+| access_token | body | String     | 카카오 로그인 API access_token | true |
 
 #### Request 예시
 
