@@ -6,7 +6,7 @@
 | 인증 관련      | [로그인](#login)           | POST   | /api/auth/login                           |
 |                | [로그아웃](#logout)         | POST   | /api/auth/logout                          |
 | 유저 관련      | [회원가입](#회원가입)         | POST   | /api/users/join                           |
-|              | [회원정보 수정](#회원가입)         | PUT   | /api/users                           |
+|              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
 
 ---
 
@@ -134,5 +134,42 @@
     "message": "401 Unauthorized: \"{\"msg\":\"this access token does not exist\",\"code\":-401}\"",
     "status": 500,
     "invalid_fields": null
+}
+```
+
+### 회원정보 수정
+
+- 사용자는 회원정보를 수정할 수 있다.
+
+### URL
+
+- `PUT /api/users`
+
+### Request
+
+| param       | type | required | description   |
+|-------------|------|----------|---------------|
+| nickname    | body | true     | 닉네임        |
+| profile_image | body | false     | 프로필 이미지 |
+
+#### Request 예시
+
+```json
+{
+    "nickname": "새로운 닉네임"
+}
+
+{
+    "nickname": "새로운 닉네임",
+    "profile_image": "http://testurl"
+}
+```
+
+### Response
+
+- 성공(200)
+
+```json
+{
 }
 ```
