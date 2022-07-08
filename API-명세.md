@@ -24,7 +24,7 @@
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
-| access_token | body | String     | 카카오 로그인 API access_token | true |
+| access_token | request body | String     | 카카오 로그인 API access_token | true |
 
 
 #### Request 예시
@@ -68,7 +68,7 @@
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
-| access_token | body | String     | 카카오 로그인 API access_token | true |
+| access_token | request body | String     | 카카오 로그인 API access_token | true |
 
 
 #### Request 예시
@@ -106,7 +106,7 @@
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
-| access_token | body | String     | 카카오 로그인 API access_token | true |
+| access_token | request body | String     | 카카오 로그인 API access_token | true |
 
 #### Request 예시
 
@@ -150,8 +150,8 @@
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
-| nickname | body | String     | 닉네임 | true |
-| profile_image | body | String     | 프로필 이미지 | false |
+| nickname | request body | String     | 닉네임 | true |
+| profile_image | request body | String     | 프로필 이미지 | false |
 
 #### Request 예시
 
