@@ -21,9 +21,9 @@
 
 ### Request
 
-| param        | type | required | description                    |
-|--------------|------|----------|--------------------------------|
-| access_token | body | true     | 카카오 로그인 API access_token |
+| param        | type | required | description                    | description                    |
+|--------------|------|----------|--------------------------------|--------------------------------|
+| access_token | body | true     | 카카오 로그인 API access_token | 카카오 로그인 API access_token |
 
 
 #### Request 예시
