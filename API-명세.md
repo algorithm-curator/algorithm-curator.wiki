@@ -7,6 +7,7 @@
 |                | [로그아웃](#logout)         | POST   | /api/auth/logout                          |
 | 유저 관련      | [회원가입](#회원가입)         | POST   | /api/users/join                           |
 |              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
+|              | [닉네임 중복 체크](#회원정보-수정)         | PUT   | /api/users                           |
 
 ---
 
@@ -172,5 +173,49 @@
 ```json
 {
     "id": 1
+}
+```
+
+### 닉네임 중복 체크 
+
+- 사용중인 닉네임 여부를 확인할 수 있다.
+
+### URL
+
+- `GET /api/users/nickname`
+
+### Request
+
+| param| body/param | Type | Description             | Required |
+|------|------------|------|-------------------------|----------|
+| name | query string | String | 중복 여부를 확인할 닉네임 | true     |
+
+
+| param    | type         | required | description                                         |
+|----------|--------------|----------|-----------------------------------------------------|
+| name    | query string | true    | 중복 여부를 확인할 닉네임                                   |
+
+### Request 예시
+
+- `GET /api/users/nickname?name=테스트닉네임`
+- `GET /api/users/nickname?name=hello`
+
+### Response
+
+- 성공(200) 
+  - 존재하지 않는 닉네임인 경우
+
+```json
+{
+    "result": true
+}
+```
+
+- 성공(200)
+  - 이미 존재하는 닉네임인 경우
+ 
+```json
+{
+    "result": false
 }
 ```
