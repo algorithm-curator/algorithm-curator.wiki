@@ -176,6 +176,17 @@
 }
 ```
 
+- 실패(400)
+  - 이미지 파일 형식(`.png`, `.jpeg`, `.jpg`)이 아닐 시
+
+```json
+{
+    "message": "IllegalArgument error: (cause: png, jpeg, jpg에 해당하는 파일만 업로드할 수 있습니다.)",
+    "status": 400,
+    "invalid_fields": null
+}
+```
+
 ### 닉네임 중복 체크 
 
 - 사용중인 닉네임 여부를 확인할 수 있다.
