@@ -201,7 +201,7 @@
 - `주의사항`
   - 아래와 같이 Request Body에 `profile_image`를 포함하여 요청한 경우, 클라이언트가 응답으로 내려온 `profile_image` 키 값의 presigned-url을 사용해서 `S3에 업로드`해야 한다.
 
-```
+```json
 {
     "nickname": "새로운 닉네임",
     "profile_image": "test.png"
