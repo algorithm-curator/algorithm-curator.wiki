@@ -189,7 +189,8 @@
 
 #### Request 예시
 
-- `주의사항`: 아래와 같이 Request Body에 `profile_image` 없이 포함하여 요청한 경우, 사용자가 이전에 등록해놓은 프로필 이미지가 있다면 `해당 이미지를 조회`(업로드 X)할 수 있는 `profile_image` 키 값의 presigned-url이 응답으로 내려온다. 사용자가 등록해놓은 프로필 이미지가 없다면 `profile_image` 키 값의 value는 `null`
+- `주의사항`
+  - 아래와 같이 Request Body에 `profile_image` 없이 포함하여 요청한 경우, 사용자가 이전에 등록해놓은 프로필 이미지가 있다면 `해당 이미지를 조회`(업로드 X)할 수 있는 `profile_image` 키 값의 presigned-url이 응답으로 내려온다. 사용자가 등록해놓은 프로필 이미지가 없다면 `profile_image` 키 값의 value는 `null`
 
 ```json
 {
@@ -197,7 +198,8 @@
 }
 ```
 
-- `주의사항`: 아래와 같이 Request Body에 `profile_image`를 포함하여 요청한 경우, 클라이언트가 응답으로 내려온 `profile_image` 키 값의 presigned-url을 사용해서 `S3에 업로드`해야 한다.
+- `주의사항`
+  - 아래와 같이 Request Body에 `profile_image`를 포함하여 요청한 경우, 클라이언트가 응답으로 내려온 `profile_image` 키 값의 presigned-url을 사용해서 `S3에 업로드`해야 한다.
 
 ```
 {
