@@ -188,6 +188,17 @@
 }
 ```
 
+- 실패(400)
+  - 닉네임 중복시
+
+```json
+{
+    "message": "IllegalArgument error: (cause: 중복된 닉네임입니다.)",
+    "status": 400,
+    "invalid_fields": null
+}
+```
+
 ### 닉네임 중복 체크 
 
 - 사용중인 닉네임 여부를 확인할 수 있다.
