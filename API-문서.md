@@ -6,6 +6,7 @@
 | 인증 관련      | [로그인](#login)           | POST   | /api/auth/login                           |
 |                | [로그아웃](#logout)         | POST   | /api/auth/logout                          |
 | 유저 관련      | [회원가입](#회원가입)         | POST   | /api/users/join                           |
+|              | [회원정보 조회](#회원정보-조회)         | GET   | /api/users                           |
 |              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
 |              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
 
@@ -122,8 +123,7 @@
 
 ```json
 {
-    "id": 1,
-    "oauth_id": 2172631965
+    "id": 1
 }
 ```
 
@@ -135,6 +135,40 @@
     "message": "401 Unauthorized: \"{\"msg\":\"this access token does not exist\",\"code\":-401}\"",
     "status": 401,
     "invalid_fields": null
+}
+```
+
+### 회원정보 조회
+
+- 사용자는 자신의 회원정보를 조회할 수 있다.
+
+### URL
+
+- `GET /api/users`
+
+#### Request
+
+- None
+
+### Response
+
+- 성공(200)
+
+프로필 이미지를 등록하지 않은 경우
+
+```json
+{
+    "nickname": "두루미",
+    "profile_image": null
+}
+```
+
+프로필 이미지를 등록한 경우
+
+```json
+{
+    "nickname": "두루미",
+    "profile_image": "https://BUCKET_NAME.s3.ap-northeast-2.amazonaws.com/DIR/2b533fd9-5783-474e-8649-26831dd28a9ctest.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20220711T064105Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Credential=AKIA4EAIYFA4UNFHSYQQ%2F20220711%2Fap-northeast-2%2Fs3%2Faws4_request&X-Amz-Signature=6748732552b3547fc8933c14deb3b007cf54c67c956a9d573a2692bda28183eb"
 }
 ```
 
@@ -151,7 +185,7 @@
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
 | nickname | request body | String     | 닉네임 | true |
-| profile_image | request body | String     | 프로필 이미지 | false |
+| profile_image | request body | String     | 프로필 이미지(.png, .jpeg, .jpg 확장자만 가능) | false |
 
 #### Request 예시
 
