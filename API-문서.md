@@ -21,6 +21,7 @@
 |              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
 |              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
 | 문제 관련      | [문제 뽑기](#문제뽑기)         | POST   | /api/quiz                           |
+|              | [문제 목록 조회](#문제뽑기)         | GET   | /api/quiz                           |
 
 ---
 
@@ -473,3 +474,88 @@
     "invalid_fields": null
 }
 ``` 
+
+### 문제 목록 조회
+
+- 사용자는 자신이 해결한/해결하지 못한 문제 목록을 확인할 수 있다.
+
+### URL
+
+- `GET /api/quiz`
+- `GET /api/quiz`
+
+### Request
+
+### Response
+
+- 성공(200) 
+
+```json
+{
+    [
+        {
+            "quiz_solved_state_id": 9,
+            "title": "달팽이",
+            "quiz_url": "https://www.acmicpc.net/problem/1913",
+            "quiz_level": "실버",
+            "quiz_platform": "백준"
+        },
+        {
+            "quiz_solved_state_id": 8,
+            "title": "다리를 지나는 트럭",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42583",
+            "quiz_level": "레벨2",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 7,
+            "title": "구명보트",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42885",
+            "quiz_level": "레벨2",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 6,
+            "title": "문자열 내 마음대로 정렬하기",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12915",
+            "quiz_level": "레벨1",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 5,
+            "title": "N개의 최소공배수",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12953",
+            "quiz_level": "레벨2",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 4,
+            "title": "124 나라의 숫자",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12899",
+            "quiz_level": "레벨2",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 3,
+            "title": "IPv6",
+            "quiz_url": "https://www.acmicpc.net/problem/3107",
+            "quiz_level": "실버",
+            "quiz_platform": "백준"
+        },
+        {
+            "quiz_solved_state_id": 2,
+            "title": "프린터",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42587",
+            "quiz_level": "레벨2",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 1,
+            "title": "여행경로",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/43164",
+            "quiz_level": "레벨3",
+            "quiz_platform": "프로그래머스"
+        }
+    ]
+}
+```
