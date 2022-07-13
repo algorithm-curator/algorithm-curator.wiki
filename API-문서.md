@@ -1,4 +1,14 @@
-## Index
+## 목차
+
+1. [공통사항](#공통사항)
+    - [API 사용시 유의점](#api-사용시-유의점)
+    - [Request header 형식](#request-header-형식)
+    - [Response body 형식](#response-body-형식)
+    - [공통 예외 처리](#공통-예외-처리)
+        - [요청 parameter가 올바르지 않은 경우(400)](#요청-parameter가-올바르지-않은-경우400)
+        - [요청한 데이터가 존재하지 않는 경우(404)](#요청한-데이터가-존재하지-않는-경우404) 
+    - [중요사항](#중요사항)
+
 
 
 | 대분류         | 기능             | method | URI                                       |
@@ -11,6 +21,113 @@
 |              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
 
 ---
+
+## 공통사항
+
+### API 사용시 유의점
+- request 시 application/json 사용 
+- response 시 마찬가지로 content-type 을 application/json 으로 응답함
+
+### Request header 형식
+- 회원 인증이 필요한 API의 경우 추가해야함(비회원 제외)
+    key|type|value
+    ---|---|---
+    api_key|string|Bearer {jwt}
+    
+- api_key value의 예시
+    ```
+    Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJuaWNrTmFtZSI6ImtldmluX3N1Z28iLCJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaXNzIjoiYWxnb3JpdGhtX3F1aXpfY3VyYXRvciIsImV4cCI6MTYyNzE5ODQwNSwiaWF0IjoxNjI3MTk0ODA1LCJ1c2VySWQiOiJ6b3JvXzI4MjUiLCJ1c2VyS2V5IjoyOH0.Ahl9IuevGfDTxxVlowf9RWAPPFcXKAsJuGLpXNTGYFxTlmWCBGl0Otgjn3LKslEynv8wo6yxuOZ1vvrJCWo-kw
+    ```
+
+### Response body 형식
+- 데이터 형식
+    key|type|value
+    ---|---|---
+    success|boolean|응답성공시 true, 실패시 false
+    response|Object|요청에 대응하는 결과 / 응답실패시 null
+    error|Object|응답실패시 실패원인 및 HTTP에러코드와 잘못된 요청 필드 리스트 / 응답성공시 null
+- 데이터 예시 (성공 응답)
+    ```json
+    {
+        "success": true,
+        "response": {
+            "응답 내용(스트링이 아니라 객체)"
+        },
+        "error": null
+    }
+    ```
+    - 실제 요청했던 내용이 response 의 내용안에 들어있게 됨
+- 데이터 예시 (실패 응답)
+    ```json
+    {
+        "success": false,
+        "response": null,
+        "error": {
+            "message": "에러 내용",
+            "status": 500,
+            "invalid_fields": null
+        }
+    }
+    ```
+    - error.status 는 HTTP status code 이고 항상 500으로 고정되어 있는것이 아니라 에러 종류에 따라 바뀔 수 있음
+
+### 공통 예외 처리
+
+- API 명세와 관련없는 공통된 사항들을 정의합니다.
+
+#### 요청 parameter가 올바르지 않은 경우(400)
+
+- Request 명세에서 `required가 true`인 필드(request body나 request param)를 넣지 않은 경우입니다.
+- 아래와 같은 형태로 `400` 응답으로 내려줍니다.
+  - 유효하지 않은 조건인 request body 필드는 `invalid_fields`에 있습니다.
+- API 명세에서 `'요청 parameter가 올바르지 않은 경우'는 별도의 실패 케이스로 정의하지 않습니다.`
+
+```json
+"error": {
+    "message": "Bad request exception occurred",
+    "status": 400,
+    "invalid_fields": {
+        "nickname": "nickname 값은 필수입니다.",
+        "location": "location 값은 필수입니다."
+    }
+}
+
+"error": {
+    "message": "Required request parameter 'state' for method parameter type int is not present",
+    "status": 400,
+    "invalid_fields": null
+}
+```
+
+#### 요청한 데이터가 존재하지 않는 경우(404)
+
+- 아래와 같은 형태로 `404` 응답으로 내려줍니다.
+- API 명세에서 `'요청한 데이터가 존재하지 않는 경우'는 별도의 실패 케이스로 정의하지 않습니다.`
+
+```json
+"error": {
+    "message": "Could not found 'User' with query values (userId = 10)",
+    "status": 404,
+    "invalid_fields": null
+}
+
+"error": {
+    "message": "Could not found 'ProductQueryDto' with query values (productId = 100)",
+    "status": 404,
+    "invalid_fields": null
+}
+```
+
+### 중요사항
+
+- 아래 API 문서에서 표현할 `Response의 '성공' 항목`은 실제 응답의 `response` 부분만을 표기한다. (success, error는 표기하지 않음)
+  - 서버 상태 체크 API 제외
+- 아래 API 문서에서 표현할 `Response의 '실패' 항목`은 실제 응답의 `error` 부분만을 표기한다. (success, response는 표기하지 않음)
+- 회원 인증이 필요하지 않은 API는 별도로 `회원 인증이 필요하지 않은 API`라고 기입한다.
+  - API 명세에 '회원 인증이 필요하지 않은 API'라는 내용이 없다면 회원 인증이 필요한 API로 Request Header에 Jwt 추가 필요.
+
+---
+
 
 ## Login
 
