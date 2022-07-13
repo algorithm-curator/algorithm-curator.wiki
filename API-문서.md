@@ -22,6 +22,7 @@
 |              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
 | 문제 관련      | [문제 뽑기](#문제뽑기)         | POST   | /api/quiz                           |
 |              | [문제 목록 조회](#문제-목록-조회)         | GET   | /api/quiz                           |
+|              | [문제 상태 변경](#문제-목록-조회)         | PUT   | /api/quiz                           |
 
 ---
 
@@ -564,3 +565,18 @@
     ]
 }
 ```
+
+### 문제 상태 변경
+
+- 사용자는 자신의 문제 상태를 변경할 수 있다.
+
+### URL
+
+- `PUT /api/quiz`
+
+### Request
+
+| param        | body/param | Type | Description                    | Required                    |
+|--------------|------|----------|--------------------------------|--------------------------------|
+| state | request body | Integer     | 문제 풀이 상태 코드(1 - 풀이 미완료, 2 - 풀이 완료) | true |
+| id_list | request body | List<Long>     | 상태를 변경할 문제 리스트(사이즈 제한 정해야 함) | true |
