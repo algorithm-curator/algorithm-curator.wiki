@@ -20,6 +20,7 @@
 |              | [회원정보 조회](#회원정보-조회)         | GET   | /api/users                           |
 |              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
 |              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
+| 문제 관련      | [문제 뽑기](#문제뽑기)         | POST   | /api/quiz                           |
 
 ---
 
@@ -413,3 +414,62 @@
     "result": false
 }
 ```
+
+---
+
+## Quiz
+
+### 문제뽑기
+
+- 사용자는 알고리즘 문제를 뽑을 수 있다.
+
+### URL
+
+- `POST /api/quiz`
+
+### Request
+
+- None
+
+### Response
+
+- 성공(200) 
+
+```json
+{
+    [
+        {
+            "quiz_solved_state_id": 1,
+            "title": "자연수 뒤집어 배열로 만들기",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12932",
+            "quiz_level": "레벨1",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 2,
+            "title": "땅따먹기",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12913",
+            "quiz_level": "레벨2",
+            "quiz_platform": "프로그래머스"
+        },
+        {
+            "quiz_solved_state_id": 3,
+            "title": "디스크 컨트롤러",
+            "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42627",
+            "quiz_level": "레벨3",
+            "quiz_platform": "프로그래머스"
+        }
+    ],
+}
+```
+
+- 실패(400)
+  - `UNSOLVED` 상태의 문제가 10문제를 초과하는데, 해당 API를 호출한 경우
+
+```json
+{
+    "message": "해결 못한 문제가 10문제를 초과하는 경우 더 이상 문제를 뽑을 수 없습니다.",
+    "status": 400,
+    "invalid_fields": null
+}
+``` 
