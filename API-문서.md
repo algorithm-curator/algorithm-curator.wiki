@@ -482,9 +482,14 @@
 ### URL
 
 - `GET /api/quiz`
-- `GET /api/quiz`
+- `GET /api/quiz?state=1`
+- `GET /api/quiz?state=2`
 
 ### Request
+
+| param| body/param | Type | Description             | Required |
+|------|------------|------|-------------------------|----------|
+| state | query string | Integer | 문제 풀이 상태 코드(없을 시 - 전체목록, 1 - 풀이 미완료, 2 - 풀이 완료) | false     |
 
 ### Response
 
