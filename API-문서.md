@@ -88,7 +88,7 @@
     "status": 400,
     "invalid_fields": {
         "nickname": "nickname 값은 필수입니다.",
-        "location": "location 값은 필수입니다."
+        "etc": "etc 값은 필수입니다."
     }
 }
 
@@ -110,21 +110,15 @@
     "status": 404,
     "invalid_fields": null
 }
-
-"error": {
-    "message": "Could not found 'ProductQueryDto' with query values (productId = 100)",
-    "status": 404,
-    "invalid_fields": null
-}
 ```
 
 ### 중요사항
 
-- 아래 API 문서에서 표현할 `Response의 '성공' 항목`은 실제 응답의 `response` 부분만을 표기한다. (success, error는 표기하지 않음)
+- 아래 API 문서에서 표현할 `Response의 '성공' 항목`은 실제 응답의 `response` 부분만을 표기합니다. (success, error는 표기하지 않음)
   - 서버 상태 체크 API 제외
-- 아래 API 문서에서 표현할 `Response의 '실패' 항목`은 실제 응답의 `error` 부분만을 표기한다. (success, response는 표기하지 않음)
-- 회원 인증이 필요하지 않은 API는 별도로 `회원 인증이 필요하지 않은 API`라고 기입한다.
-  - API 명세에 '회원 인증이 필요하지 않은 API'라는 내용이 없다면 회원 인증이 필요한 API로 Request Header에 Jwt 추가 필요.
+- 아래 API 문서에서 표현할 `Response의 '실패' 항목`은 실제 응답의 `error` 부분만을 표기합니다. (success, response는 표기하지 않음)
+- 회원 인증이 필요하지 않은 API는 별도로 `회원 인증이 필요하지 않은 API`라고 기입합니다.
+  - API 명세에 '회원 인증이 필요하지 않은 API'라는 내용이 없다면 회원 인증이 필요한 API로 Request Header에 Jwt 추가가 필요합니다.
 
 ---
 
