@@ -636,6 +636,17 @@
 ```json
 ```
 
+- 실패(401)
+  - 본인이 뽑은 문제가 아닌 경우
+
+```json
+{
+    "message": "Authority error: (cause: 본인이 뽑은 문제만 상태를 변경할 수 있습니다.)",
+    "status": 401,
+    "invalid_fields": null
+}
+```
+
 ### 문제 삭제
 
 - 사용자는 자신이 뽑은 문제를 삭제할 수 있다.
@@ -654,4 +665,15 @@
 - 성공(200)
 
 ```json
+```
+
+- 실패(401)
+  - 본인이 뽑은 문제가 아닌 경우
+
+```json
+{
+    "message": "Authority error: (cause: 본인이 뽑은 문제만 삭제할 수 있습니다.)",
+    "status": 401,
+    "invalid_fields": null
+}
 ```
