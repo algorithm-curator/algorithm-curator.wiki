@@ -591,7 +591,7 @@
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
-| problems | request body | Json List | `id`: 문제 id, `state`: 문제풀이 상태 코드(1 - 풀이 미완료, 2 - 풀이 완료) | true |
+| problems | request body | Json List | `id`: 문제 id, `state`: 문제상태 코드(1 - 풀이 미완료, 2 - 풀이 완료) | true |
 
 #### Request 예시
 
