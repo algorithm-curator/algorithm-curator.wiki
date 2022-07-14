@@ -21,9 +21,9 @@
 |              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
 |              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
 | 문제 관련      | [문제 뽑기](#문제뽑기)         | POST   | /api/quiz                           |
-|              | [문제 목록 조회](#문제-목록-조회)         | GET   | /api/quiz                           |
-|              | [문제 상태 변경](#문제-상태-변경)         | PUT   | /api/quiz                           |
-|              | [문제 삭제(TODO)](#문제-상태-변경)         | ???   | ???                           |
+|              | [문제 목록 조회](#문제-목록-조회)         | GET   | /api/problems                           |
+|              | [문제 상태 변경](#문제-상태-변경)         | PUT   | /api/problems                           |
+|              | [문제 삭제(TODO)](#문제-상태-변경)         | DELETE | /api/problems                           |
 
 ---
 
@@ -428,7 +428,7 @@
 
 ### URL
 
-- `POST /api/quiz`
+- `POST /api/problems`
 
 ### Request
 
@@ -442,21 +442,21 @@
 {
     [
         {
-            "quiz_solved_state_id": 1,
+            "id": 1,
             "title": "자연수 뒤집어 배열로 만들기",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12932",
             "quiz_level": "레벨1",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 2,
+            "id": 2,
             "title": "땅따먹기",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12913",
             "quiz_level": "레벨2",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 3,
+            "id": 3,
             "title": "디스크 컨트롤러",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42627",
             "quiz_level": "레벨3",
@@ -483,9 +483,9 @@
 
 ### URL
 
-- `GET /api/quiz`
-- `GET /api/quiz?state=1`
-- `GET /api/quiz?state=2`
+- `GET /api/problems`
+- `GET /api/problems?state=1`
+- `GET /api/problems?state=2`
 
 ### Request
 
@@ -501,63 +501,63 @@
 {
     [
         {
-            "quiz_solved_state_id": 9,
+            "id": 9,
             "title": "달팽이",
             "quiz_url": "https://www.acmicpc.net/problem/1913",
             "quiz_level": "실버",
             "quiz_platform": "백준"
         },
         {
-            "quiz_solved_state_id": 8,
+            "id": 8,
             "title": "다리를 지나는 트럭",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42583",
             "quiz_level": "레벨2",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 7,
+            "id": 7,
             "title": "구명보트",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42885",
             "quiz_level": "레벨2",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 6,
+            "id": 6,
             "title": "문자열 내 마음대로 정렬하기",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12915",
             "quiz_level": "레벨1",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 5,
+            "id": 5,
             "title": "N개의 최소공배수",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12953",
             "quiz_level": "레벨2",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 4,
+            "id": 4,
             "title": "124 나라의 숫자",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12899",
             "quiz_level": "레벨2",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 3,
+            "id": 3,
             "title": "IPv6",
             "quiz_url": "https://www.acmicpc.net/problem/3107",
             "quiz_level": "실버",
             "quiz_platform": "백준"
         },
         {
-            "quiz_solved_state_id": 2,
+            "id": 2,
             "title": "프린터",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42587",
             "quiz_level": "레벨2",
             "quiz_platform": "프로그래머스"
         },
         {
-            "quiz_solved_state_id": 1,
+            "id": 1,
             "title": "여행경로",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/43164",
             "quiz_level": "레벨3",
@@ -573,7 +573,7 @@
 
 ### URL
 
-- `PUT /api/quiz`
+- `PUT /api/problems`
 
 ### Request
 
@@ -598,3 +598,11 @@
 
 ```json
 ```
+
+### 문제 삭제
+
+- 사용자는 자신이 뽑은 문제를 삭제할 수 있다.
+
+### URL
+
+- `DELETE /api/problems/{id}`
