@@ -20,7 +20,7 @@
 |              | [회원정보 조회](#회원정보-조회)         | GET   | /api/users                           |
 |              | [회원정보 수정](#회원정보-수정)         | PUT   | /api/users                           |
 |              | [닉네임 중복 체크](#닉네임-중복-체크)         | GET   | /api/users/nickname              |
-| 문제 관련      | [문제 뽑기](#문제뽑기)         | POST   | /api/quiz                           |
+| 문제 관련      | [문제 뽑기](#문제뽑기)         | POST   | /api/problems                                |
 |              | [문제 목록 조회](#문제-목록-조회)         | GET   | /api/problems                           |
 |              | [문제 상태 변경](#문제-상태-변경)         | PUT   | /api/problems                           |
 |              | [문제 삭제](#문제-삭제)         | DELETE | /api/problems/{id}                   |
