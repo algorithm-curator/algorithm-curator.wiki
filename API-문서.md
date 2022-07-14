@@ -328,7 +328,7 @@
 #### Request 예시
 
 - `주의사항`
-  - 아래와 같이 Request Body에 `profile_image` 없이 포함하여 요청한 경우, 사용자가 이전에 등록해놓은 프로필 이미지가 있다면 `해당 이미지를 조회`(업로드 X)할 수 있는 `profile_image` 키 값의 presigned-url이 응답으로 내려온다. 사용자가 등록해놓은 프로필 이미지가 없다면 `profile_image` 키 값의 value는 `null`
+  - 아래와 같이 Request Body에 `profile_image` 없이 포함하여 요청한 경우, 서버 응답으로 돌아오는 `profile_image` 키 값의 value는 `null`
 
 ```json
 {
@@ -349,6 +349,18 @@
 ### Response
 
 - 성공(200)
+  - request body로 `nickname`만 입력한 경우
+
+```json
+{
+    "nickname": "두루미",
+    "profile_image": null
+}
+```
+
+- 성공(200)
+  - request body로 `nickname`과 `profile_image`을 입력한 경우
+  - 응답으로 내려온 `profile_image`은 PUT URL이므로, 해당 PresignedUrl을 이용해서 직접 이미지를 등록해야 한다. (조회용 URL X)
 
 ```json
 {
