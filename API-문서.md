@@ -618,3 +618,15 @@
 ### URL
 
 - `DELETE /api/problems/{id}`
+
+#### Request
+
+- None
+
+
+### Response
+
+- 성공(200)
+
+```json
+```
