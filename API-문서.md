@@ -591,16 +591,45 @@
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
+| problems | request body | List of Json    | id: 상태를 변경할 문제 id, state: 문제 풀이 상태 코드(1 - 풀이 미완료, 2 - 풀이 완료) | true |
+| id_list | request body | List of Long    | 상태를 변경할 문제 리스트(사이즈 제한 정해야 함) | true |
 | id_list | request body | List of Long    | 상태를 변경할 문제 리스트(사이즈 제한 정해야 함) | true |
 | state | request body | Integer     | 문제 풀이 상태 코드(1 - 풀이 미완료, 2 - 풀이 완료) | true |
 
 
 #### Request 예시
 
+- 1건 요청인 경우
+
 ```json
 {
-    "id_list": [1,2,3,4,5],
-    "state": 1
+    "problems": [
+        {
+            "id": 12,
+            "state": 2
+        }
+    ]
+}
+```
+
+- 여러 건 요청인 경우
+
+```json
+{
+    "problems": [
+        {
+            "id": 11,
+            "state": 2
+        },
+        {
+            "id": 10,
+            "state": 2
+        },
+        {
+            "id": 9,
+            "state": 2
+        }
+    ]
 }
 ```
 
