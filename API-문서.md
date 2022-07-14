@@ -23,7 +23,7 @@
 | 문제 관련      | [문제 뽑기](#문제뽑기)         | POST   | /api/quiz                           |
 |              | [문제 목록 조회](#문제-목록-조회)         | GET   | /api/problems                           |
 |              | [문제 상태 변경](#문제-상태-변경)         | PUT   | /api/problems                           |
-|              | [문제 삭제(TODO)](#문제-상태-변경)         | DELETE | /api/problems                           |
+|              | [문제 삭제(TODO)](#문제-삭제)         | DELETE | /api/problems/{id}                   |
 
 ---
 
