@@ -25,6 +25,7 @@
 |              | [문제 상태 변경](#문제-상태-변경)         | PUT   | /api/problems                           |
 |              | [문제 삭제](#문제-삭제)         | DELETE | /api/problems/{id}                   |
 | 통계 관련      | [문제 유형별 사용자가 해결한 문제 갯수 조회](#문제-유형별-사용자가-해결한-문제-갯수-조회) | GET   | /api/statistics/solved-count |
+|              | [문제 해결 비율 조회](#문제-삭제)         | GET | /api/statistics/solved-rate                   |
 
 ---
 
@@ -772,4 +773,27 @@
         "count": 0
     }
 ]
+```
+
+### 문제 해결 비율 조회
+
+- 사용자는 전체 문제 갯수와 자신이 해결한 문제 갯수를 조회할 수 있다.
+
+### URL
+
+- `GET /api/statistics/solved-rate`
+
+#### Request
+
+- None
+
+### Response
+
+- 성공(200)
+
+```json
+{
+    "solved_count": 10,
+    "total_count": 203
+}
 ```
