@@ -24,6 +24,7 @@
 |              | [문제 목록 조회](#문제-목록-조회)         | GET   | /api/problems                           |
 |              | [문제 상태 변경](#문제-상태-변경)         | PUT   | /api/problems                           |
 |              | [문제 삭제](#문제-삭제)         | DELETE | /api/problems/{id}                   |
+| 통계 관련      | [문제 유형별 사용자가 해결한 문제 갯수 조회](#문제-유형별-사용자가-해결한-문제-갯수-조회) | GET   | /api/statistics/solving-count/{user-id} |
 
 ---
 
@@ -676,4 +677,99 @@
     "status": 401,
     "invalid_fields": null
 }
+```
+
+## Statistics
+
+### 문제 유형별 사용자가 해결한 문제 갯수 조회
+
+- 사용자는 문제 유형별로 자신이 해결한 문제 갯수를 조회할 수 있다.
+
+### URL
+
+- `GET /api/statistics/solving-count/{user-id}`
+
+#### Request
+
+- None
+
+### Response
+
+- 성공(200)
+
+```json
+[
+    {
+        "type": "Dynamic Programming",
+        "count": 2
+    },
+    {
+        "type": "깊이우선탐색",
+        "count": 0
+    },
+    {
+        "type": "너비우선탐색",
+        "count": 0
+    },
+    {
+        "type": "이분탐색",
+        "count": 0
+    },
+    {
+        "type": "그래프",
+        "count": 0
+    },
+    {
+        "type": "완전탐색",
+        "count": 5
+    },
+    {
+        "type": "그리디",
+        "count": 0
+    },
+    {
+        "type": "자료구조",
+        "count": 0
+    },
+    {
+        "type": "시뮬레이션",
+        "count": 0
+    },
+    {
+        "type": "백트래킹",
+        "count": 8
+    },
+    {
+        "type": "비트마스킹",
+        "count": 0
+    },
+    {
+        "type": "수학",
+        "count": 0
+    },
+    {
+        "type": "누적합",
+        "count": 0
+    },
+    {
+        "type": "다익스트라",
+        "count": 0
+    },
+    {
+        "type": "플로이드 와샬",
+        "count": 0
+    },
+    {
+        "type": "위상 정렬",
+        "count": 0
+    },
+    {
+        "type": "정렬",
+        "count": 0
+    },
+    {
+        "type": "문자열",
+        "count": 0
+    }
+]
 ```
