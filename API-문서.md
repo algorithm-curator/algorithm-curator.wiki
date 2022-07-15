@@ -25,7 +25,7 @@
 |              | [문제 상태 변경](#문제-상태-변경)         | PUT   | /api/problems                           |
 |              | [문제 삭제](#문제-삭제)         | DELETE | /api/problems/{id}                   |
 | 통계 관련      | [문제 유형별 사용자가 해결한 문제 갯수 조회](#문제-유형별-사용자가-해결한-문제-갯수-조회) | GET   | /api/statistics/solved-count |
-|              | [문제 해결 비율 조회](#문제-삭제)         | GET | /api/statistics/solved-rate                   |
+|              | [문제 해결 비율 조회](#문제-해결-비율-조회)         | GET | /api/statistics/solved-rate                   |
 
 ---
 
