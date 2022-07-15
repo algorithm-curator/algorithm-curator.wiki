@@ -325,7 +325,7 @@
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
-| nickname | request body | String     | 닉네임 | true |
+| nickname | request body | String     | 닉네임 (20자 이하만 가능) | true |
 | profile_image | request body | String     | 프로필 이미지(.png, .jpeg, .jpg 확장자만 가능) | false |
 
 #### Request 예시
