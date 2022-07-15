@@ -26,7 +26,7 @@
 |              | [문제 삭제](#문제-삭제)         | DELETE | /api/problems/{id}                   |
 | 통계 관련      | [문제 유형별 사용자가 해결한 문제 갯수 조회](#문제-유형별-사용자가-해결한-문제-갯수-조회) | GET   | /api/statistics/solved-count |
 |              | [문제 해결 비율 조회](#문제-해결-비율-조회)         | GET | /api/statistics/solved-rate                   |
-|              | [최근 한 달간 문제 해결 상태 조회](#문제-해결-비율-조회)         | GET | /api/statistics/solved-trace                   |
+|              | [최근 한 달간 문제 해결 상태 조회](#최근-한-달간-문제-해결-상태-조회)         | GET | /api/statistics/solved-trace                   |
 
 ---
 
