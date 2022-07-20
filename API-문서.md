@@ -815,16 +815,13 @@
 
 - `GET /api/statistics/solved-trace`
 - `GET /api/statistics/solved-trace?date=2022-06-01`
+- `GET /api/statistics/solved-trace?date=2022-05-01`
 
 ### Request
 
 | param        | body/param | Type | Description                    | Required                    |
 |--------------|------|----------|--------------------------------|--------------------------------|
-| date | request param | String | yyyy-MM-dd의 날짜형태 | false |
-
-#### Request 예시
-
-- 
+| date | request param | String | `yyyy-MM-dd`의 날짜형태 | false |
 
 ### Response
 
@@ -833,7 +830,7 @@
 | field_name   | description |
 |--------------|-------------|
 | first_time | 사용자가 애플리케이션을 최초로 사용한 날짜. "yyyy-MM-dd" 형식 | 
-| solved_states | 사용자의 문제 해결 상태 | 
+| solved_states | 사용자의 문제 해결 상태(`date`와 `state`로 이루어져 있다) | 
 | date | 날짜정보. "yyyy-MM-dd" 형식 | 
 | state | 1: 문제를 풀었음, 0: 문제를 풀지 않았음(문제를 뽑기만 하거나, 문제를 삭제하기만 함)| 
 
