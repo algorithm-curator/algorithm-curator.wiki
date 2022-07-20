@@ -28,6 +28,7 @@
 | 통계 관련      | [문제 유형별 사용자가 해결한 문제 갯수 조회](#문제-유형별-사용자가-해결한-문제-갯수-조회) | GET   | /api/statistics/solved-count |
 |              | [문제 해결 비율 조회](#문제-해결-비율-조회)         | GET | /api/statistics/solved-rate                   |
 |              | [한 달간 문제 해결 상태 조회](#한-달간-문제-해결-상태-조회)         | GET | /api/statistics/solved-trace                   |
+| 랭킹 관련      | [사용자 랭킹 조회](#사용자-랭킹-조회) | GET   | /api/rankings |
 
 ---
 
@@ -993,4 +994,44 @@
     "status": 400,
     "invalid_fields": null
 }
+```
+
+## Ranking
+
+### 사용자 랭킹 조회
+
+- 사용자는 전체 문제 갯수와 자신이 해결한 문제 갯수를 조회할 수 있다.
+
+### URL
+
+- `GET /api/rankings`
+- `GET /api/rankings?page=1`
+- `GET /api/rankings?page=0&size=2`
+
+#### Request
+
+- None
+
+### Response
+
+- 성공(200)
+
+```json
+[
+    {
+        "user_id": 1,
+        "nickname": "테스트",
+        "solved_count": 10
+    },
+    {
+        "user_id": 3,
+        "nickname": "테스트",
+        "solved_count": 4
+    },
+    {
+        "user_id": 2,
+        "nickname": "테스트",
+        "solved_count": 2
+    }
+],
 ```
