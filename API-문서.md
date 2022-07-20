@@ -1023,17 +1023,17 @@
 ```json
 [
     {
-        "user_id": 1,
+        "id": 1,
         "nickname": "테스트",
         "solved_count": 10
     },
     {
-        "user_id": 3,
+        "id": 3,
         "nickname": "테스트",
         "solved_count": 4
     },
     {
-        "user_id": 2,
+        "id": 2,
         "nickname": "테스트",
         "solved_count": 2
     }
