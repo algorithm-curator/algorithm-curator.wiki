@@ -1,0 +1,1 @@
+- [algorithm-curator 도메인 테이블 설계](https://www.erdcloud.com/d/ckaCmE86iqwrx9LZa)
