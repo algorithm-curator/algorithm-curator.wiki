@@ -519,6 +519,12 @@
 
 ### Response
 
+#### Response 필드 설명
+
+| field_name   | description |
+|--------------|-------------|
+| solved_state | 문제 풀이 상태(1 - 풀이 미완료, 2 - 풀이 완료) | 
+
 - 성공(200) 
 
 ```json
