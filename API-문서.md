@@ -529,63 +529,72 @@
             "title": "달팽이",
             "quiz_url": "https://www.acmicpc.net/problem/1913",
             "quiz_level": "실버",
-            "quiz_platform": "백준"
+            "quiz_platform": "백준",
+            "solved_state": 1
         },
         {
             "id": 8,
             "title": "다리를 지나는 트럭",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42583",
             "quiz_level": "레벨2",
-            "quiz_platform": "프로그래머스"
+            "quiz_platform": "프로그래머스",
+            "solved_state": 1
         },
         {
             "id": 7,
             "title": "구명보트",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42885",
             "quiz_level": "레벨2",
-            "quiz_platform": "프로그래머스"
+            "quiz_platform": "프로그래머스",
+            "solved_state": 2
         },
         {
             "id": 6,
             "title": "문자열 내 마음대로 정렬하기",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12915",
             "quiz_level": "레벨1",
-            "quiz_platform": "프로그래머스"
+            "quiz_platform": "프로그래머스",
+            "solved_state": 1
         },
         {
             "id": 5,
             "title": "N개의 최소공배수",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12953",
             "quiz_level": "레벨2",
-            "quiz_platform": "프로그래머스"
+            "quiz_platform": "프로그래머스",
+            "solved_state": 1
         },
         {
             "id": 4,
             "title": "124 나라의 숫자",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/12899",
             "quiz_level": "레벨2",
-            "quiz_platform": "프로그래머스"
+            "quiz_platform": "프로그래머스",
+            "solved_state": 1
         },
         {
             "id": 3,
             "title": "IPv6",
             "quiz_url": "https://www.acmicpc.net/problem/3107",
             "quiz_level": "실버",
-            "quiz_platform": "백준"
+            "quiz_platform": "백준",
+            "solved_state": 1
         },
         {
             "id": 2,
             "title": "프린터",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/42587",
             "quiz_level": "레벨2",
-            "quiz_platform": "프로그래머스"
+            "quiz_platform": "프로그래머스",
+            "solved_state": 2
         },
         {
             "id": 1,
             "title": "여행경로",
             "quiz_url": "https://school.programmers.co.kr/learn/courses/30/lessons/43164",
             "quiz_level": "레벨3",
-            "quiz_platform": "프로그래머스"
+            "quiz_platform": "프로그래머스",
+            "solved_state": 2
         }
     ]
 }
