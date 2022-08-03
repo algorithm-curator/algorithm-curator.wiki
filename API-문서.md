@@ -317,7 +317,7 @@
 ```json
 {
     "nickname": "두루미",
-    "profile_image": "https://BUCKET_NAME.s3.ap-northeast-2.amazonaws.com/DIR/2b533fd9-5783-474e-8649-26831dd28a9ctest.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20220711T064105Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Credential=AKIA4EAIYFA4UNFHSYQQ%2F20220711%2Fap-northeast-2%2Fs3%2Faws4_request&X-Amz-Signature=6748732552b3547fc8933c14deb3b007cf54c67c956a9d573a2692bda28183eb"
+    "profile_image": "https://BUCKET_NAME.s3.ap-northeast-2.amazonaws.com/aqc-user-image/1/profile_image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20220803T013318Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Credential=AKIA4EAIYFA4UNFHSYQQ%2F20220803%2Fap-northeast-2%2Fs3%2Faws4_request&X-Amz-Signature=31514cab6d635e7e858843bdf16eb3a8ecb95cb73263f7034041f719efa6af84"
 }
 ```
 
